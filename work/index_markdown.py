@@ -37,7 +37,7 @@ def index(c,f):
    insert_fulltext(c,cid,fid,chunk)
    c.execute('insert or ignore into tasks(id,source_id,version,operation,config,state,error) values(?,?,?,?,?,?,?)',(key(cid,h,'embed','pending-model'),fid,h,'embed','pending-model','blocked','No approved executable embedding model verified'))
   for match in re.finditer(r'\[[^\]]*\]\(([^)]+)\)',text):
-   target=match[1];c.execute('insert or replace into graph_edges values(?,?,?,?,?,?,?,?,?,?)',(key(fid,h,match.start()),'knowledge',fid,'contains_link',target,fid,json.dumps({'sha256':h,'character_start':match.start(),'character_end':match.end()}),'markdown lexical link; target unresolved',1,'verified'))
+   target=match[1];c.execute('insert or replace into graph_edges values(?,?,?,?,?,?,?,?,?,?)',(key(fid,h,match.start()),'knowledge',fid,'contains_link',target,fid,json.dumps({'sha256':h,'character_start':match.start(),'character_end':match.end()}),'markdown lexical link; target unresolved',1,'unverified'))
   c.execute("update sources set status='indexed' where id=?",(fid,))
   c.execute("update tasks set state='verified' where source_id=? and operation in ('preserve_bytes','extract','index')",(fid,))
   c.execute('insert into receipts values(?,?,?,?,?,?,?)',(op,'markdown_index',started,now(),'verified',str(f.relative_to(ROOT)),h))
